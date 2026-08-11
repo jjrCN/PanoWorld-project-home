@@ -479,6 +479,54 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
+.pano-tour-download {
+  position: absolute;
+  top: 4.75rem;
+  right: 1rem;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  border-radius: 999px;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 25, 42, 0.68);
+  color: #f7fafc;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 24px rgba(8, 16, 28, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pano-tour-download-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.pano-tour-download:hover {
+  transform: translateY(-1px) scale(1.01);
+  background: rgba(24, 39, 62, 0.78);
+  box-shadow:
+    0 16px 28px rgba(8, 16, 28, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.pano-tour-download:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(124, 165, 207, 0.28),
+    0 16px 28px rgba(8, 16, 28, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
 .pano-tour-map {
   width: 100%;
   padding: 0.8rem;
@@ -1013,6 +1061,19 @@ body {
     max-width: min(12.8rem, calc(100% - 1.4rem));
     font-size: 0.78rem;
     padding: 0.48rem 0.78rem;
+  }
+
+  .pano-tour-download {
+    top: 3.7rem;
+    right: 0.7rem;
+    max-width: min(12.8rem, calc(100% - 1.4rem));
+    font-size: 0.78rem;
+    padding: 0.48rem 0.72rem;
+  }
+
+  .pano-tour-download-icon {
+    width: 0.9rem;
+    height: 0.9rem;
   }
 
   .pano-tour-map {

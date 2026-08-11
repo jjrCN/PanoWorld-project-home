@@ -252,6 +252,7 @@ function initPanoramaTour() {
   const currentLabel = document.getElementById("pano-tour-current");
   const styleLabel = document.getElementById("pano-tour-style");
   const styleToggleButton = document.getElementById("pano-tour-style-toggle");
+  const downloadButton = document.getElementById("pano-tour-download");
   const minimap = document.getElementById("pano-tour-map");
   const minimapMarkers = document.getElementById("pano-tour-map-markers");
   const hotspotOverlay = document.getElementById("pano-tour-hotspots");
@@ -345,6 +346,59 @@ function initPanoramaTour() {
       event.preventDefault();
       event.stopPropagation();
       switchStyle(getNextStyleId(currentStyleId));
+      setTooltip(null);
+    });
+  }
+
+  function getDownloadFilename() {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+    return "panoworld-" + currentStyleId + "-viewpoint-" + currentViewpointId + "-" + timestamp + ".png";
+  }
+
+  function downloadCurrentPerspective() {
+    if (!renderer || !scene || !camera || !renderer.domElement) {
+      return;
+    }
+
+    const wasHotspotGroupVisible = hotspotGroup ? hotspotGroup.visible : false;
+    if (hotspotGroup) {
+      hotspotGroup.visible = false;
+    }
+    renderer.render(scene, camera);
+
+    try {
+      const link = document.createElement("a");
+      link.href = renderer.domElement.toDataURL("image/png");
+      link.download = getDownloadFilename();
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error("Unable to download the current panorama view.", error);
+    } finally {
+      if (hotspotGroup) {
+        hotspotGroup.visible = wasHotspotGroupVisible;
+      }
+      renderer.render(scene, camera);
+    }
+  }
+
+  function bindDownloadControl() {
+    if (!downloadButton) {
+      return;
+    }
+
+    ["pointerdown", "pointermove", "pointerup"].forEach((eventName) => {
+      downloadButton.addEventListener(eventName, (event) => {
+        event.stopPropagation();
+      });
+    });
+
+    downloadButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      downloadCurrentPerspective();
       setTooltip(null);
     });
   }
@@ -459,6 +513,7 @@ function initPanoramaTour() {
     renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: false,
+      preserveDrawingBuffer: true,
       powerPreference: "high-performance"
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -1025,6 +1080,7 @@ function initPanoramaTour() {
 
     createScene();
     bindStyleToggleControl();
+    bindDownloadControl();
     bindEvents();
     resize();
 

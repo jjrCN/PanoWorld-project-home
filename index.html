@@ -27,12 +27,12 @@
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20260525a">
+  <link rel="stylesheet" href="./static/css/index.css?v=20260811a">
   <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg?v=20260518a">
 
   <script defer src="./static/js/bulma-carousel.min.js"></script>
   <script defer src="./static/js/index.js?v=20260525a"></script>
-  <script type="module" src="./static/js/pano-tour.js?v=20260525a"></script>
+  <script type="module" src="./static/js/pano-tour.js?v=20260811a"></script>
 </head>
 <body>
 
@@ -261,6 +261,12 @@
               <span id="pano-tour-style" class="pano-tour-badge pano-tour-badge--secondary">French luxury style</span>
             </div>
             <button id="pano-tour-style-toggle" class="pano-tour-reset" type="button">Switch to Modern minimalist style</button>
+            <button id="pano-tour-download" class="pano-tour-download" type="button" aria-label="Download current perspective view" title="Download current perspective view">
+              <svg class="pano-tour-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"></path>
+              </svg>
+              <span>Download view</span>
+            </button>
             <div id="pano-tour-tooltip" class="pano-tour-tooltip" hidden></div>
           </div>
         </div>
