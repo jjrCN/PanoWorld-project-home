@@ -71,6 +71,9 @@ const START_VIEWPOINT_ID = "0000";
 const START_VIEWPOINT_TARGET_ID = "0016";
 const PANORAMA_CROSSFADE_DURATION_MS = 520;
 const MAX_TEXTURE_CACHE_SIZE = 18;
+const RUNTIME_PIXEL_RATIO_CAP = 1.5;
+const DOWNLOAD_BASE_PIXEL_RATIO = 3;
+const DOWNLOAD_MAX_LONG_EDGE = 4096;
 const VIEWER_FORWARD = new THREE.Vector3(1, 0, 0);
 
 function scheduleIdleTask(callback, timeout) {
@@ -108,6 +111,16 @@ function getPanoramaImagePath(styleId, nodeId) {
 
 function getTextureKey(styleId, nodeId) {
   return styleId + ":" + nodeId;
+}
+
+function getRuntimePixelRatio() {
+  return Math.min(window.devicePixelRatio || 1, RUNTIME_PIXEL_RATIO_CAP);
+}
+
+function getDownloadPixelRatio(width, height) {
+  const baseRatio = Math.max(window.devicePixelRatio || 1, DOWNLOAD_BASE_PIXEL_RATIO);
+  const longEdge = Math.max(width, height) || 1;
+  return Math.max(1, Math.min(baseRatio, DOWNLOAD_MAX_LONG_EDGE / longEdge));
 }
 
 function formatShortViewpointId(id) {
@@ -360,13 +373,23 @@ function initPanoramaTour() {
       return;
     }
 
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+    const previousPixelRatio = renderer.getPixelRatio();
+    const previousSize = renderer.getSize(new THREE.Vector2());
     const wasHotspotGroupVisible = hotspotGroup ? hotspotGroup.visible : false;
+
     if (hotspotGroup) {
       hotspotGroup.visible = false;
     }
-    renderer.render(scene, camera);
 
     try {
+      renderer.setPixelRatio(getDownloadPixelRatio(stageWidth, stageHeight));
+      renderer.setSize(stageWidth, stageHeight, false);
+      camera.aspect = stageWidth / stageHeight;
+      camera.updateProjectionMatrix();
+      renderer.render(scene, camera);
+
       const link = document.createElement("a");
       link.href = renderer.domElement.toDataURL("image/png");
       link.download = getDownloadFilename();
@@ -380,6 +403,10 @@ function initPanoramaTour() {
       if (hotspotGroup) {
         hotspotGroup.visible = wasHotspotGroupVisible;
       }
+      renderer.setPixelRatio(previousPixelRatio);
+      renderer.setSize(previousSize.x, previousSize.y, false);
+      camera.aspect = previousSize.x / previousSize.y;
+      camera.updateProjectionMatrix();
       renderer.render(scene, camera);
     }
   }
@@ -516,7 +543,7 @@ function initPanoramaTour() {
       preserveDrawingBuffer: true,
       powerPreference: "high-performance"
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getRuntimePixelRatio());
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     renderer.setClearColor(0x0b1220, 1);
     stage.appendChild(renderer.domElement);
@@ -975,7 +1002,7 @@ function initPanoramaTour() {
     const height = stage.clientHeight;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getRuntimePixelRatio());
     renderer.setSize(width, height, false);
   }
 
