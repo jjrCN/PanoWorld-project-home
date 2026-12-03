@@ -368,6 +368,44 @@ function pauseCarouselVideo(video) {
   }
 }
 
+function setupResearchOverviewVideo() {
+  var video = document.getElementById('panoworld-research-video');
+  if (!video) {
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    primeCarouselVideo(video);
+    return;
+  }
+
+  var isVisible = false;
+  var wasActive = false;
+  var shouldResume = true;
+
+  function syncPlayback() {
+    var isActive = isVisible && !document.hidden;
+    if (isActive === wasActive) {
+      return;
+    }
+    wasActive = isActive;
+    if (!isActive) {
+      shouldResume = !video.paused;
+      pauseCarouselVideo(video);
+    } else if (shouldResume) {
+      primeCarouselVideo(video);
+      video.play().catch(function() {});
+    }
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    isVisible = entries[entries.length - 1].intersectionRatio >= 0.15;
+    syncPlayback();
+  }, {threshold: 0.15});
+  observer.observe(video);
+  document.addEventListener('visibilitychange', syncPlayback);
+}
+
 function setupLazyCarouselVideosForCarousel(carousel) {
   var videos = Array.prototype.slice.call(carousel.querySelectorAll('.lazy-carousel-video'));
 
@@ -595,9 +633,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   setupResearchDropdown();
-  setupLazyInlineVideos();
-  setupVideoCarousels();
   setupQuantitativeChartsRendering();
   setupBibtexCopy();
   window.addEventListener('resize', scheduleQuantitativeChartsRender);
 });
+
+window.addEventListener('load', function() {
+  setupResearchOverviewVideo();
+  setupLazyInlineVideos();
+  setupVideoCarousels();
+}, {once: true});

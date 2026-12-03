@@ -31,7 +31,7 @@
   <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg?v=20260518a">
 
   <script defer src="./static/js/bulma-carousel.min.js"></script>
-  <script defer src="./static/js/index.js?v=20260525a"></script>
+  <script defer src="./static/js/index.js?v=20261203a"></script>
   <script type="module" src="./static/js/pano-tour.js?v=20260811b"></script>
 </head>
 <body>
@@ -167,18 +167,20 @@
   <div class="container is-max-desktop">
     <div class="hero-body">
       <div class="feature-video mt-0 mb-5">
-        <video aria-label="PanoWorld research overview"
+        <video id="panoworld-research-video"
+               aria-label="PanoWorld research overview"
                width="1920"
                height="1080"
                poster="./assets/images/panoworld-research-video-poster.webp"
-               autoplay
                muted
                loop
                playsinline
+               preload="none"
                controls>
-          <source src="./assets/videos/panoworld-research-overview.mp4" type="video/mp4">
+          <source data-src="./assets/videos/panoworld-research-overview.mp4" type="video/mp4">
           <a href="./assets/videos/panoworld-research-overview.mp4">Download the PanoWorld research video</a>
         </video>
+        <noscript><a href="./assets/videos/panoworld-research-overview.mp4">Watch the PanoWorld research video</a></noscript>
       </div>
       <h2 class="title is-3 has-text-centered">The overall pipline of PanoWorld</h2>
       <picture>
